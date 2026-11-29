@@ -14,4 +14,4 @@
 | `scripts/` | 环境检查及测试脚本预留目录 |
 | `.lab-env/` | E 盘本地环境文件，已加入 Git 忽略 |
 
-当前进度：实验 01 ret2text、02 ret2shellcode、03 ret2syscall、04 ret2libc1、05 ret2libc2 已完成，各自留有记录（见 `docs/`）；下一题从 ret2libc3 开始。
+当前进度：实验 01 ret2text、02 ret2shellcode、03 ret2syscall、04 ret2libc1、05 ret2libc2、06 ret2libc3 已全部完成，各自留有记录（见 `docs/`）；基础案例收官，下一题进入进阶（ret2csu 或 ret2dlresolve）。
