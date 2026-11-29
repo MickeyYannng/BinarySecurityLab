@@ -1,0 +1,36 @@
+[gdb: breakpoint right before call gets@plt]
+Something surprise here, but I don't think it will work.
+What do you think ?
+Breakpoint 1, 0x080486ba in main () at ret2libc.c:27
+warning: 27	ret2libc.c: No such file or directory
+eax (buf)   = 0xffffd26c
+esp         = 0xffffd250
+ebp         = 0xffffd2d8
+offset (ebp+4-buf) = 0x70 = 112
+[Inferior 1 (process 1284) exited normally]
+
+[buf2 address]
+Symbol "buf2" is static storage at address 0x804a080.
+
+[banner strings]
+0x8048770:	"Something surprise here, but I don't think it will work."
+0x80487a9:	"What do you think ?"
+
+[gadgets for plan 1 / 2]
+
+experiments/05_ret2libc2/ret2libc2:     file format elf32-i386
+
+
+Disassembly of section .init:
+
+0804843d <_init+0x21>:
+ 804843d:	5b                   	pop    ebx
+ 804843e:	c3                   	ret
+
+experiments/05_ret2libc2/ret2libc2:     file format elf32-i386
+
+
+Disassembly of section .init:
+
+08048426 <_init+0xa>:
+ 8048426:	c3                   	ret
