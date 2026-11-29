@@ -1,0 +1,74 @@
+[A. non-interactive verification: python3 verify.py, ASLR left at 2]
+--- run 1 ---
+[x] Starting local process './ret2shellcode'
+[+] Starting local process './ret2shellcode': pid 2808
+[*] startstack = 0xffd77390, buf = 0xffd7726c
+[*] shellcode = 44 bytes
+[*] Process './ret2shellcode' stopped with exit code 0 (pid 2808)
+
+bye bye ~PWNED
+uid=0(root) gid=0(root) groups=0(root)
+x86_64
+/mnt/e/projects/BinarySecurityLab/experiments/02_ret2shellcode
+
+[verify] target buf = 0xffd7726c, result = OK
+[exit 0]
+--- run 2 ---
+[x] Starting local process './ret2shellcode'
+[+] Starting local process './ret2shellcode': pid 2819
+[*] startstack = 0xffd50a90, buf = 0xffd5096c
+[*] shellcode = 44 bytes
+[*] Process './ret2shellcode' stopped with exit code 0 (pid 2819)
+
+bye bye ~PWNED
+uid=0(root) gid=0(root) groups=0(root)
+x86_64
+/mnt/e/projects/BinarySecurityLab/experiments/02_ret2shellcode
+
+[verify] target buf = 0xffd5096c, result = OK
+[exit 0]
+--- run 3 ---
+[x] Starting local process './ret2shellcode'
+[+] Starting local process './ret2shellcode': pid 2830
+[*] startstack = 0xffabcfa0, buf = 0xffabce7c
+[*] shellcode = 44 bytes
+[*] Process './ret2shellcode' stopped with exit code 0 (pid 2830)
+
+bye bye ~PWNED
+uid=0(root) gid=0(root) groups=0(root)
+x86_64
+/mnt/e/projects/BinarySecurityLab/experiments/02_ret2shellcode
+
+[verify] target buf = 0xffabce7c, result = OK
+[exit 0]
+
+[B. delta invariance: run under different environment sizes]
+--- B1: one 1000-byte extra variable ---
+
+bye bye ~PWNED
+uid=0(root) gid=0(root) groups=0(root)
+x86_64
+/mnt/e/projects/BinarySecurityLab/experiments/02_ret2shellcode
+
+[verify] target buf = 0xffa72e8c, result = OK
+--- B2: 20 extra variables ---
+
+bye bye ~PWNED
+uid=0(root) gid=0(root) groups=0(root)
+x86_64
+/mnt/e/projects/BinarySecurityLab/experiments/02_ret2shellcode
+
+[verify] target buf = 0xffa62fdc, result = OK
+--- B3: minimal environment (env -i) ---
+
+bye bye ~PWNED
+uid=0(root) gid=0(root) groups=0(root)
+x86_64
+/mnt/e/projects/BinarySecurityLab/experiments/02_ret2shellcode
+
+[verify] target buf = 0xff9479dc, result = OK
+
+[conclusion]
+Every run got a shell and printed uid=0(root). The buf address differs per run,
+which shows the startstack-based calculation works with ASLR enabled; B1-B3
+show the startstack-to-buf distance does not depend on the environment size.

@@ -14,4 +14,4 @@
 | `scripts/` | 环境检查及测试脚本预留目录 |
 | `.lab-env/` | E 盘本地环境文件，已加入 Git 忽略 |
 
-当前阶段是文档核对、目录整理和通用 Linux 环境部署。
+当前进度：实验 01 ret2text 与 02 ret2shellcode 已完成，分别留有 [记录](docs/实验01-ret2text记录.md) 与 [记录](docs/实验02-ret2shellcode记录.md)；下一题从 ret2syscall 开始。

