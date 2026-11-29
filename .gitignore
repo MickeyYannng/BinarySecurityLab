@@ -2,6 +2,7 @@
 /.venv/
 __pycache__/
 *.py[cod]
+/.idea/
 
 # 忽略实验二讲解文件
 /实验 2 讲解 2026-2A.pdf
