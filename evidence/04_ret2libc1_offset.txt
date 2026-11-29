@@ -1,0 +1,16 @@
+[gdb: breakpoint right before call gets@plt]
+RET2LIBC >_<
+
+Breakpoint 1, 0x0804867e in main () at ret2libc1.c:27
+warning: 27	ret2libc1.c: No such file or directory
+eax (buf)   = 0xffffd26c
+esp         = 0xffffd250
+ebp         = 0xffffd2d8
+offset (ebp+4-buf) = 0x70 = 112
+[Inferior 1 (process 579) exited normally]
+
+[/bin/sh location]
+0x8048720:	"/bin/sh"
+
+[secure() argument string]
+0x804872b:	"shell!?"

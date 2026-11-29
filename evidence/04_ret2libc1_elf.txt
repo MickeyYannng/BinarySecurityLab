@@ -1,0 +1,161 @@
+[File and tool versions]
+c5603c89e49279a685d515b16721a7a219e8c4b99884aa6ae1a7899619389344  experiments/04_ret2libc1/ret2libc1
+6.6.87.2-microsoft-standard-WSL2
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+GNU readelf (GNU Binutils for Ubuntu) 2.42
+
+[file]
+experiments/04_ret2libc1/ret2libc1: ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.2, for GNU/Linux 2.6.24, BuildID[sha1]=fb89c86b266de4ff294489da59959a62f7aa1e61, with debug_info, not stripped
+
+[checksec]
+[*] '/mnt/e/projects/BinarySecurityLab/experiments/04_ret2libc1/ret2libc1'
+    Arch:       i386-32-little
+    RELRO:      Partial RELRO
+    Stack:      No canary found
+    NX:         NX enabled
+    PIE:        No PIE (0x8048000)
+    Stripped:   No
+    Debuginfo:  Yes
+
+[ELF header]
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Intel 80386
+  Version:                           0x1
+  Entry point address:               0x80484d0
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          6468 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+
+[Program headers (INTERP / LOAD / GNU_STACK / GNU_RELRO)]
+  INTERP         0x000154 0x08048154 0x08048154 0x00013 0x00013 R   0x1
+  LOAD           0x000000 0x08048000 0x08048000 0x00844 0x00844 R E 0x1000
+  LOAD           0x000f08 0x08049f08 0x08049f08 0x00138 0x001dc RW  0x1000
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
+  GNU_RELRO      0x000f08 0x08049f08 0x08049f08 0x000f8 0x000f8 R   0x1
+
+[Dynamic section]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000003 (PLTGOT)                     0x804a000
+
+[Dynsyms]
+     1: 00000000     0 FUNC    GLOBAL DEFAULT  UND gets@GLIBC_2.0 (2)
+     3: 00000000     0 FUNC    GLOBAL DEFAULT  UND puts@GLIBC_2.0 (2)
+     4: 00000000     0 FUNC    GLOBAL DEFAULT  UND system@GLIBC_2.0 (2)
+     7: 00000000     0 FUNC    GLOBAL DEFAULT  UND __libc_start_main@GLIBC_2.0 (2)
+     8: 00000000     0 FUNC    GLOBAL DEFAULT  UND setvbuf@GLIBC_2.0 (2)
+
+[.plt]
+08048430 <gets@plt>:
+ 8048430:	ff 25 0c a0 04 08    	jmp    *0x804a00c
+ 8048436:	68 00 00 00 00       	push   $0x0
+--
+08048450 <puts@plt>:
+ 8048450:	ff 25 14 a0 04 08    	jmp    *0x804a014
+ 8048456:	68 10 00 00 00       	push   $0x10
+--
+08048460 <system@plt>:
+ 8048460:	ff 25 18 a0 04 08    	jmp    *0x804a018
+ 8048466:	68 18 00 00 00       	push   $0x18
+
+[Symbols: main / secure]
+    62: 080485cd    75 FUNC    GLOBAL DEFAULT   13 secure
+    77: 08048618   114 FUNC    GLOBAL DEFAULT   13 main
+
+[Interesting strings]
+    303 system
+    720 /bin/sh
+    72b shell!?
+    733 RET2LIBC >_<
+   25b9 system@@GLIBC_2.0
+
+[main disassembly]
+
+experiments/04_ret2libc1/ret2libc1:     file format elf32-i386
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+08048618 <main>:
+ 8048618:	55                   	push   ebp
+ 8048619:	89 e5                	mov    ebp,esp
+ 804861b:	83 e4 f0             	and    esp,0xfffffff0
+ 804861e:	83 c4 80             	add    esp,0xffffff80
+ 8048621:	a1 60 a0 04 08       	mov    eax,ds:0x804a060
+ 8048626:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [esp+0xc],0x0
+ 804862d:	00 
+ 804862e:	c7 44 24 08 02 00 00 	mov    DWORD PTR [esp+0x8],0x2
+ 8048635:	00 
+ 8048636:	c7 44 24 04 00 00 00 	mov    DWORD PTR [esp+0x4],0x0
+ 804863d:	00 
+ 804863e:	89 04 24             	mov    DWORD PTR [esp],eax
+ 8048641:	e8 5a fe ff ff       	call   80484a0 <setvbuf@plt>
+ 8048646:	a1 40 a0 04 08       	mov    eax,ds:0x804a040
+ 804864b:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [esp+0xc],0x0
+ 8048652:	00 
+ 8048653:	c7 44 24 08 01 00 00 	mov    DWORD PTR [esp+0x8],0x1
+ 804865a:	00 
+ 804865b:	c7 44 24 04 00 00 00 	mov    DWORD PTR [esp+0x4],0x0
+ 8048662:	00 
+ 8048663:	89 04 24             	mov    DWORD PTR [esp],eax
+ 8048666:	e8 35 fe ff ff       	call   80484a0 <setvbuf@plt>
+ 804866b:	c7 04 24 33 87 04 08 	mov    DWORD PTR [esp],0x8048733
+ 8048672:	e8 d9 fd ff ff       	call   8048450 <puts@plt>
+ 8048677:	8d 44 24 1c          	lea    eax,[esp+0x1c]
+ 804867b:	89 04 24             	mov    DWORD PTR [esp],eax
+ 804867e:	e8 ad fd ff ff       	call   8048430 <gets@plt>
+ 8048683:	b8 00 00 00 00       	mov    eax,0x0
+ 8048688:	c9                   	leave
+ 8048689:	c3                   	ret
+
+Disassembly of section .fini:
+
+[secure disassembly]
+
+experiments/04_ret2libc1/ret2libc1:     file format elf32-i386
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+080485cd <secure>:
+ 80485cd:	55                   	push   ebp
+ 80485ce:	89 e5                	mov    ebp,esp
+ 80485d0:	83 ec 28             	sub    esp,0x28
+ 80485d3:	c7 04 24 00 00 00 00 	mov    DWORD PTR [esp],0x0
+ 80485da:	e8 61 fe ff ff       	call   8048440 <time@plt>
+ 80485df:	89 04 24             	mov    DWORD PTR [esp],eax
+ 80485e2:	e8 99 fe ff ff       	call   8048480 <srand@plt>
+ 80485e7:	e8 c4 fe ff ff       	call   80484b0 <rand@plt>
+ 80485ec:	89 45 f4             	mov    DWORD PTR [ebp-0xc],eax
+ 80485ef:	8d 45 f0             	lea    eax,[ebp-0x10]
+ 80485f2:	89 44 24 04          	mov    DWORD PTR [esp+0x4],eax
+ 80485f6:	c7 04 24 28 87 04 08 	mov    DWORD PTR [esp],0x8048728
+ 80485fd:	e8 be fe ff ff       	call   80484c0 <__isoc99_scanf@plt>
+ 8048602:	8b 45 f0             	mov    eax,DWORD PTR [ebp-0x10]
+ 8048605:	3b 45 f4             	cmp    eax,DWORD PTR [ebp-0xc]
+ 8048608:	75 0c                	jne    8048616 <secure+0x49>
+ 804860a:	c7 04 24 2b 87 04 08 	mov    DWORD PTR [esp],0x804872b
+ 8048611:	e8 4a fe ff ff       	call   8048460 <system@plt>
+ 8048616:	c9                   	leave
+ 8048617:	c3                   	ret
+
+Disassembly of section .fini:
+
+[cross references to secure]
+(none: secure is never called)
