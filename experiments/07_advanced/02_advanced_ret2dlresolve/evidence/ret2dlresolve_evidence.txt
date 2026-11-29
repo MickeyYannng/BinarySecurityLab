@@ -1,0 +1,32 @@
+=== 1. 靶场保护与导入表 ===
+    Arch:       amd64-64-little
+    RELRO:      No RELRO
+    Stack:      No canary found
+    NX:         NX enabled
+    PIE:        No PIE (0x400000)
+    Stripped:   No
+
+--- 导入的符号（无 system / execve） ---
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __libc_start_main@GLIBC_2.34 (2)
+     2: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND puts@GLIBC_2.2.5 (3)
+     3: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND read@GLIBC_2.2.5 (3)
+     4: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+     5: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND setvbuf@GLIBC_2.2.5 (3)
+--- 是否含 /bin/sh ---
+0
+0
+
+=== 2. 利用脚本自检 ===
+[*] stage           = 0x403340
+[*] pop rdi/rsi/rdx = 0x401146
+[*] plt0            = 0x401020
+[*] read: st_name   = 0x14, reloc idx = 1
+[*] DT_STRTAB.d_un  = 0x403178
+[x] Starting local process './lab/dlresolve_lab'
+[+] Starting local process './lab/dlresolve_lab': pid 9434
+[*] Process './lab/dlresolve_lab' stopped with exit code 0 (pid 9434)
+
+SHELL_OK
+uid=0(root) gid=0(root) groups=0(root)
+[selftest] PASS

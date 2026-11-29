@@ -14,4 +14,4 @@
 | `scripts/` | 环境检查及测试脚本预留目录 |
 | `.lab-env/` | E 盘本地环境文件，已加入 Git 忽略 |
 
-当前进度：实验 01–06 六个基础案例已完成；中级选题 ret2csu（`experiments/07_advanced/01_medium_ret2csu/`）已完成，记录见 `docs/实验07-ret2csu记录.md`。下一题是高级选题 ret2dlresolve。
+当前进度：实验 01–06 六个基础案例已完成；中级选题 ret2csu（`experiments/07_advanced/01_medium_ret2csu/`）已完成，记录见 `docs/实验07-ret2csu记录.md`；高级选题 ret2dlresolve（`experiments/07_advanced/02_advanced_ret2dlresolve/`）已完成，记录见 `docs/实验07-ret2dlresolve记录.md`，自建靶场与利用脚本在 `experiments/07_advanced/02_advanced_ret2dlresolve/lab/` 与 `exp_dlresolve.py`。

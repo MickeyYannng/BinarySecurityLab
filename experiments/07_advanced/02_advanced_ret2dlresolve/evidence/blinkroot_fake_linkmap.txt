@@ -1,0 +1,49 @@
+=== blinkroot 基本信息 ===
+blinkroot: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, BuildID[sha1]=177b89b80fc039143235f100cf73afa694bc40d7, not stripped
+    Arch:       amd64-64-little
+    RELRO:      No RELRO
+    Stack:      Canary found
+    NX:         NX enabled
+    PIE:        No PIE (0x400000)
+    Stripped:   No
+
+=== 关键反汇编: 16 字节写原语 (main) ===
+  40059d:	48 8b 05 1c 06 20 00 	mov    rax,QWORD PTR [rip+0x20061c]        # 600bc0 <data>
+  4005a4:	48 c7 04 24 10 00 00 	mov    QWORD PTR [rsp],0x10
+  4005ab:	00 
+  4005ac:	be c8 0b 60 00       	mov    esi,0x600bc8
+  4005b1:	48 8d 90 c0 0b 60 00 	lea    rdx,[rax+0x600bc0]
+  4005b8:	0f 12 04 24          	movlps xmm0,QWORD PTR [rsp]
+  4005bc:	0f 16 06             	movhps xmm0,QWORD PTR [rsi]
+  4005bf:	0f 29 02             	movaps XMMWORD PTR [rdx],xmm0
+  4005c2:	bf d0 0b 60 00       	mov    edi,0x600bd0
+  4005c7:	e8 24 ff ff ff       	call   4004f0 <puts@plt>
+  4005cc:	31 ff                	xor    edi,edi
+  4005ce:	eb af                	jmp    40057f <main+0x2f>
+
+Disassembly of section .fini:
+
+=== GOT 布局 (0x600b40 起) ===
+  _GLOBAL_OFFSET_TABLE_  = 0x600b40
+  puts                   = 0x4004f0
+  _exit                  = 0x4004e0
+  close                  = 0x400510
+  read                   = 0x400520
+  plt0 = 0x4004d0
+  DT_JMPREL entry = 0x600968
+
+=== 伪造 link_map 实验: 覆盖 GOT[1] 指向 data 中的 fake link_map ===
+  预期: _dl_fixup 使用伪造的 l_info / 自制 scope / 自制 GNU hash，
+        把 'system' 解析成我们指定的地址 (这里用 main 验证机制)。
+  payload 构造完成, l_scope 字段偏移 = +0x3c8 (由 _dl_fixup 反汇编确认)
+Breakpoint 1, 0x0000000000400550 in main ()
+#0  0x0000000000400550 in main ()
+
+=== 结论 ===
+  解析器使用伪造的 link_map / l_scope / GNU hash 完成符号查找，
+  并按我们写入的 st_value 跳转 —— 证明 ret2dlresolve 思路 3 (伪造 link_map)
+  在 glibc 2.39 上机制可用。
+  说明: blinkroot 只有一次 16 字节写、且在调用前关闭 0/1/2，无法泄露 libc；
+  而伪造 scope 中若要出现真实 libc link_map，必须已知其随机地址，
+  因此本机 glibc 2.39 下无法靠单次写直接解析真实 system，故改用自建靶场
+  完整演示 ret2dlresolve 取 shell (见 exp_dlresolve.py / 证据 2)。
